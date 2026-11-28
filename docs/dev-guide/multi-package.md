@@ -88,7 +88,11 @@ environments include and `dev` does not. If they sat in the base
 range and the path spec, combined, so a checkout whose version is
 outside the released range couldn't be used (gap 10 in the [gap
 log](pixi-build-gaps.md)).
-aegir-genie does the same. Trout has the table as well, but its
+aegir-genie still has its released `shipgeometryservice` range in
+the base `[dependencies]`, so for now a dev checkout there has to stay
+inside that range; [aegir-genie#47](https://github.com/ShipSoft/aegir-genie/pull/47)
+moves it to a `released` table like aegir's.
+Trout has the table as well, but its
 committed `dev` environment includes `released`, so drop it there
 when you uncomment the path line. In any repo,
 `pixi list -e dev <package>` confirms you got the source build.
