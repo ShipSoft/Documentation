@@ -79,11 +79,11 @@ current channel, so breakage shows up before a recipe bump:
   `pixi.lock` is deleted). `workflow_dispatch` takes a `ref` input to
   build another branch.
 - `dev-source-build-aegir.yml` (daily, 07:00 UTC) builds aegir's dev
-  environment with data-model, Geometry and geometry_service as pixi
+  environment with data-model, Timber and geometry_service as pixi
   source dependencies, as described in the
   [Developer Guide](../dev-guide/index.md). It pins pixi on purpose,
   to catch regressions in the preview pixi-build feature.
-  `workflow_dispatch` takes `ref`, `data_model_ref`, `geometry_ref`
+  `workflow_dispatch` takes `ref`, `data_model_ref`, `timber_ref`
   and `geometry_service_ref` inputs to try out unmerged branches.
 
 ### `nightly-main.yml`: nightly builds of library `main` branches

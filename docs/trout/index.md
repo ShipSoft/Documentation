@@ -31,7 +31,7 @@ Two workflows are provided:
 
 Both read `../shannon/digitised_hits_time.root` and write
 `track_fit_results.root`. The geometry database defaults to
-`../geometry/my_ship_geometry.db`; override `input_file`, `db_file` and the
+`../timber/my_ship_geometry.db`; override `input_file`, `db_file` and the
 field map for your setup.
 
 ## Building

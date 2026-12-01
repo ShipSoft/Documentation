@@ -26,22 +26,22 @@ SHiP/
 ├── aegir/
 ├── aegir-genie/
 ├── data-model/
-├── geometry/               # ShipSoft/Geometry, cloned in lower case
 ├── geometry_service/
 ├── field_service/
+├── timber/                 # ShipSoft/Timber, cloned in lower case
 ├── Trout/
 ├── ship-conda-recipes/
 └── ship-local-channel/     # created on demand by the build tasks
 ```
 
 Relative paths in the opt-in dev blocks (`../data-model`,
-`../geometry`, `../ship-local-channel`) resolve against this layout.
-The repository is called `ShipSoft/Geometry`, but the dev blocks and
-CI expect a lower-case `geometry/` directory, so give the clone an
+`../timber`, `../ship-local-channel`) resolve against this layout.
+The repository is called `ShipSoft/Timber`, but the dev blocks and
+CI expect a lower-case `timber/` directory, so give the clone an
 explicit name:
 
 ```console
-$ git clone https://github.com/ShipSoft/Geometry geometry
+$ git clone https://github.com/ShipSoft/Timber timber
 ```
 
 ## The two mechanisms
