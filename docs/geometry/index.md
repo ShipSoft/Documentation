@@ -5,15 +5,15 @@ The SHiP detector geometry, implemented in C++23 with
 reconstruction packages all read it, either directly or through the
 [Geometry Service](../geometry_service/index.md).
 
-Repository: [ShipSoft/Geometry](https://github.com/ShipSoft/Geometry)
+Repository: [ShipSoft/Timber](https://github.com/ShipSoft/Timber)
 
-API reference: [Doxygen](https://shipsoft.github.io/Geometry/)
+API reference: [Doxygen](https://shipsoft.github.io/Timber/)
 
 ## Building the geometry database
 
 ```bash
-git clone https://github.com/ShipSoft/Geometry.git
-cd Geometry
+git clone https://github.com/ShipSoft/Timber.git timber
+cd timber
 pixi run test       # configure, build and run the unit tests
 pixi run geometry   # write build/ship_geometry.db
 pixi run gdml       # convert it to build/ship_geometry.gdml
@@ -30,7 +30,7 @@ Open the `.db` file in `gmex` to browse the geometry.
 
 Each subsystem is a factory class under `subsystems/<Name>/`, placed by
 `SHiPGeometryBuilder::build()`. The repository README has the
-[status table](https://github.com/ShipSoft/Geometry#implementation-status)
+[status table](https://github.com/ShipSoft/Timber#implementation-status)
 for each subsystem and the steps to add or modify one.
 
 ## Using it

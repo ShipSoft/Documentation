@@ -33,7 +33,7 @@ them from the GitHub UI (Actions tab, "Run workflow") or with `gh`.
 This needs write access to `ship-conda-recipes`.
 
 `dev-source-build-aegir.yml` builds aegir's `dev` environment with
-data-model, Geometry and geometry_service from source. Each sibling
+data-model, Timber and geometry_service from source. Each sibling
 defaults to its `main` branch; override any of them, and aegir itself,
 with a branch, tag or SHA:
 
@@ -42,7 +42,7 @@ $ gh workflow run dev-source-build-aegir.yml -R ShipSoft/ship-conda-recipes \
     -f data_model_ref=their-feature
 ```
 
-The other inputs are `geometry_ref`, `geometry_service_ref` and `ref`
+The other inputs are `timber_ref`, `geometry_service_ref` and `ref`
 (aegir). The checkouts are always from the ShipSoft repositories, so
 for a PR opened from a fork pass `refs/pull/<N>/head` instead of the
 branch name. The job runs `pixi run -e dev install` and
