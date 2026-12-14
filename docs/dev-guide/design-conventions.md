@@ -168,14 +168,16 @@ from the configuration.
 Destructors don't write files. phlex has no end-of-job hook, so output
 is a fold whose result a job-layer node consumes:
 
-- Histograms are filled into a value by a fold over the events. A
-  job-layer observer writes that value to a file once.
-- An event writer appends in a fold and returns a summary. A
-  job-layer `close` observer consumes the summary, closes the file and
-  throws if that fails.
+- Histograms are filled into a value by a fold over the events.
+- An event writer appends in a fold whose result marks the last write,
+  for example the number of entries written.
+- One job-layer observer consumes these results. It closes the event
+  file, writes the histograms and throws if either fails.
 
-A job that fails before the end leaves no histogram file. A partial
-one would look complete.
+The files are finished in one node because job-layer nodes run
+concurrently like any others, and ROOT's file and class bookkeeping
+isn't thread-safe. Two nodes that each close a ROOT file at the end of
+the job can crash.
 
-The RNTuple writer and the histogram code are shared through
-data-model, so the frameworks don't each keep a copy.
+A job that stops during the event loop leaves no histogram file. A
+partial one would look complete.
