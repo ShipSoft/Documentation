@@ -20,7 +20,9 @@ modes, so you don't need to set a prefix by hand.
 If you do not need to modify the source, you can also consume the
 pre-built `aegir` package from the
 [prefix.dev/ship-experiment/stable](https://prefix.dev/channels/@ship-experiment/stable) channel. See
-[Installation](installation.md) for that flow.
+[Installation](installation.md) for that flow. On lxplus, see
+[Installation: On lxplus](installation.md#on-lxplus), and for batch jobs
+[aegir on HTCondor](../htcondor/aegir.md).
 
 ## Workflows
 
@@ -38,10 +40,11 @@ if you write a workflow from scratch.
 Generators and Geant4 draw a random seed for each run unless you give one.
 The seed is logged at startup, so a run can still be reproduced. Workflows
 that take a `seed` argument, such as `fixed_target_mt.jsonnet`, accept it on
-the command line:
+the command line. `phlex` itself does not take workflow arguments, so
+render the workflow with `jsonnet` first:
 
 ```bash
-pixi run phlex -c workflows/fixed_target_mt.jsonnet --tla-code seed=12345
+pixi run bash -c 'phlex -c <(jsonnet --tla-code seed=12345 workflows/fixed_target_mt.jsonnet)'
 ```
 
 ## Geometry
