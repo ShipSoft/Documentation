@@ -13,6 +13,9 @@ The scripts in `MuonBack/`, `MuonDIS/`, `NeutrinoDIS/` and
 at the top of `fixedTarget/` point to paths outside CERN. Check the paths
 and options before you use them.
 
+These scripts run FairShip. For aegir, see
+[aegir on HTCondor](aegir.md).
+
 ## Quick start -- `run_fixedTarget.py` example with ganga
 For a small test you need two files: `bashScript.sh` and `gangaScript.py`.
 

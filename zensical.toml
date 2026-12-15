@@ -51,7 +51,10 @@ nav = [
   ] },
   { "shipdist" = "shipdist/index.md" },
   { "cvmfs_release" = "cvmfs-release/index.md" },
-  { "HTCondor" = "htcondor/index.md" },
+  { "HTCondor" = [
+    { "Overview" = "htcondor/index.md" },
+    { "aegir" = "htcondor/aegir.md" },
+  ] },
 ]
 
 # Assets live in docs/ (paths are relative to the docs folder).
