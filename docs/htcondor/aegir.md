@@ -45,10 +45,13 @@ that every job of a production uses the same file:
 ```bash
 AEGIR=/afs/cern.ch/work/${USER:0:1}/$USER/aegir
 PROD=/eos/user/${USER:0:1}/$USER/aegir-prod
-mkdir -p $PROD/output
-cd /tmp/$USER && pixi cvmfs $AEGIR build_geometry
-cp ship_geometry.db $PROD/
+mkdir -p $PROD/output /tmp/$USER/geometry
+cd /tmp/$USER/geometry && rm -f ship_geometry.db &&
+    pixi cvmfs $AEGIR build_geometry && cp ship_geometry.db $PROD/
 ```
+
+The `&&` chain copies the database only if the build succeeded, so a
+failed build cannot put an old `ship_geometry.db` on EOS.
 
 `build_geometry` takes about 20 s and writes about 110 MB for the full
 detector; `build_geometry --help` lists how to build a selection of
@@ -80,7 +83,9 @@ set -euo pipefail
 JOB=$1
 export EVENTS=$2
 export SEED=$(($3 + JOB))
-TAG=$(printf 'job%05d' "$JOB")
+# Name the output by seed: it is unique across submissions (see Seeds)
+# and the same when a job is resubmitted.
+TAG=$(printf 'seed%07d' "$SEED")
 
 AEGIR=/afs/cern.ch/work/u/user/aegir
 EOSHOST=eosuser.cern.ch
@@ -166,8 +171,9 @@ for, two cores.
 ## Seeds
 
 Every job needs its own seed, and so does every submission. The script
-uses the first seed of the production plus the job number. Give each
-submission its own range: with `arguments = $(ProcId) 1000 1000` and
+uses the first seed of the production plus the job number, and names
+the output after the seed, so that jobs of different submissions never
+share a file name. Give each submission its own range: with `arguments = $(ProcId) 1000 1000` and
 `queue 100` the jobs use seeds 1000 to 1099, so start the next
 submission at 1100 or above. Without a `seed`, aegir draws a random one
 in each job and logs it at startup, which also gives independent jobs
@@ -178,25 +184,56 @@ but makes a single job harder to reproduce.
 `plane_replay.jsonnet` and `file_source` workflows read the output of an
 earlier run. `file_source` opens `root://` URLs directly, so the input
 does not need to be copied into the job. The number of entries is a
-workflow argument; `scripts/count_entries.py` prints it:
+workflow argument; `scripts/count_entries.py` prints it.
 
-```bash
-IN=root://eosuser.cern.ch//eos/user/u/user/aegir-prod/output/job00000.root
-N=$(python3 "$AEGIR_ROOT/scripts/count_entries.py" "$IN")
-jsonnet -J "$AEGIR_ROOT/workflows" --tla-str infile="$IN" --tla-code events="$N" \
-    --tla-code seed="$SEED" "$AEGIR_ROOT/workflows/plane_replay.jsonnet" > job.json
-phlex -j 1 -c job.json
-```
-
-Run these lines inside `pixi cvmfs "$AEGIR" bash -c '...'` as in the
-job script. To process one input file per job, give the script the input
-URL as an extra argument, list the URLs in a file, one per line, and let
-HTCondor pass one to each job:
+To process one input file per job, list the URLs in a file, one per
+line, and let HTCondor pass one to each job:
 
 ```text
 arguments = $(ProcId) $(infile) 1000
 queue infile from inputs.txt
 ```
+
+The second argument is then the input URL instead of the number of
+events, so the replay job script reads it as such:
+
+```bash
+#!/bin/bash
+# One aegir plane_replay job on HTCondor.
+# Usage: aegir_replay.sh <job number> <input URL> <first seed>
+set -euo pipefail
+
+JOB=$1
+export IN=$2
+export SEED=$(($3 + JOB))
+TAG=$(printf 'seed%07d' "$SEED")
+
+AEGIR=/afs/cern.ch/work/u/user/aegir
+EOSHOST=eosuser.cern.ch
+EOSDIR=/eos/user/u/user/aegir-prod
+PIXI=/cvmfs/ship-nightlies.cern.ch/pixi/0.72.0-rattlerfs-layers-d5a7568/bin
+
+if xrdfs "$EOSHOST" stat "$EOSDIR/replay/$TAG.root" >/dev/null 2>&1; then
+    echo "$TAG.root exists, nothing to do"
+    exit 0
+fi
+
+xrdcp --nopbar "root://$EOSHOST/$EOSDIR/ship_geometry.db" ship_geometry.db
+
+export PATH=$PIXI:$PATH
+pixi cvmfs "$AEGIR" bash -c '
+    N=$(python3 "$AEGIR_ROOT/scripts/count_entries.py" "$IN")
+    jsonnet -J "$AEGIR_ROOT/workflows" --tla-str infile="$IN" \
+        --tla-code events="$N" --tla-code seed="$SEED" \
+        "$AEGIR_ROOT/workflows/plane_replay.jsonnet" > job.json
+    phlex -j 1 -c job.json
+'
+
+xrdcp --nopbar -f plane_replay.root "root://$EOSHOST/$EOSDIR/replay/$TAG.root.part"
+xrdfs "$EOSHOST" mv "$EOSDIR/replay/$TAG.root.part" "$EOSDIR/replay/$TAG.root"
+```
+
+Create `$PROD/replay` before you submit.
 
 For long input files, split them with the `skip` argument of
 `plane_replay.jsonnet` and a smaller `events`.
