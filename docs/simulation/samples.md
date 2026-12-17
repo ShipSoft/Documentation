@@ -1,5 +1,9 @@
 # Samples
 
+The centrally produced samples for target production are currently generated with FairShip. 
+For information on those samples, go to 
+[samples](https://shipsoft.github.io/Documentation/docs/fairship/samples)
+
 > [!WARNING]
 > **Dimuon boost and sample composition**
 >
