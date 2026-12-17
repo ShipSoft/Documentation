@@ -78,7 +78,8 @@ The build takes about three minutes.
 > sed -i 's/^  - __unix=0$/  - __unix=0=0/' pixi.lock
 > ```
 >
-> Keep this change out of your commits.
+> Keep this change out of your commits, and run `pixi cvmfs build`
+> again afterwards.
 
 Run workflows in a directory of your own, because outputs go to the
 current directory, and pass the clone as the first argument:
