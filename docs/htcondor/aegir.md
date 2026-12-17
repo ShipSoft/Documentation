@@ -47,11 +47,15 @@ AEGIR=/afs/cern.ch/work/${USER:0:1}/$USER/aegir
 PROD=/eos/user/${USER:0:1}/$USER/aegir-prod
 mkdir -p $PROD/output /tmp/$USER/geometry
 cd /tmp/$USER/geometry && rm -f ship_geometry.db &&
-    pixi cvmfs $AEGIR build_geometry && cp ship_geometry.db $PROD/
+    pixi cvmfs $AEGIR build_geometry &&
+    cp ship_geometry.db $PROD/ship_geometry.db.part &&
+    mv $PROD/ship_geometry.db.part $PROD/ship_geometry.db
 ```
 
-The `&&` chain copies the database only if the build succeeded, so a
-failed build cannot put an old `ship_geometry.db` on EOS.
+The `&&` chain copies the database only if the build succeeded, and
+replaces the one on EOS only once the copy is complete, so neither a
+failed build nor a failed copy leaves jobs reading a wrong or partial
+`ship_geometry.db`.
 
 `build_geometry` takes about 20 s and writes about 110 MB for the full
 detector; `build_geometry --help` lists how to build a selection of
@@ -94,8 +98,8 @@ PIXI=/cvmfs/ship-nightlies.cern.ch/pixi/0.72.0-rattlerfs-layers-d5a7568/bin
 
 echo "$TAG on $(hostname): $EVENTS events, seed $SEED"
 
-# Skip jobs whose output is already on EOS, so a resubmission only reruns
-# the missing ones.
+# Skip jobs whose output is already on EOS, in case one is submitted twice
+# (see Watching and collecting jobs).
 if xrdfs "$EOSHOST" stat "$EOSDIR/output/$TAG.root" >/dev/null 2>&1; then
     echo "$TAG.root exists, nothing to do"
     exit 0
@@ -282,9 +286,42 @@ condor_q -hold -af ClusterId ProcId HoldReason
 grep -A1 "Job terminated" logs/<cluster>.log
 ```
 
-Jobs whose output is already on EOS exit straight away, so after a
-failure you can submit the same file again and only the missing jobs do
-any work.
+After a failure, submit only the jobs whose output is missing. Submitting
+the whole production again would also work, since jobs whose output is
+already on EOS exit straight away, but each of them still takes a slot
+and counts against your group's HTCondor share. For the 100 jobs of the
+submit file above, list the missing job numbers:
+
+```bash
+PROD=/eos/user/${USER:0:1}/$USER/aegir-prod
+ls $PROD/output > done.txt
+for JOB in $(seq 0 99); do
+    grep -qx "$(printf 'seed%07d' $((1000 + JOB))).root" done.txt || echo $JOB
+done > missing.txt
+```
+
+and submit them with the same first seed, so that every job gets back
+its own seed and output name:
+
+```text
+arguments = $(JOB) 1000 1000
+queue JOB from missing.txt
+```
+
+For replay jobs, the job number is the line of the URL in `inputs.txt`,
+counted from 0, so keep it next to the URL:
+
+```bash
+ls $PROD/replay > done.txt
+awk '{print NR - 1, $0}' inputs.txt | while read -r JOB URL; do
+    grep -qx "$(printf 'seed%07d' $((1000 + JOB))).root" done.txt || echo "$JOB $URL"
+done > missing.txt
+```
+
+```text
+arguments = $(JOB) $(infile) 1000
+queue JOB, infile from missing.txt
+```
 
 ## What is shared with FairShip
 
