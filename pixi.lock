@@ -48,7 +48,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyyaml-6.0.5-py315h4aa9e2b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/yaml-0.2.7-hebe6cf0_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/zensical-0.1.3-py311h7b25dd4_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/zensical-0.1.6-py311h7b25dd4_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -65,7 +65,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomli-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.43-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.45-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       linux-aarch64:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/_openmp_mutex-4.5-20_gnu.conda
@@ -88,7 +88,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/pyyaml-6.0.5-py315h52ab114_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/tk-8.6.13-noxft_hf03c496_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/yaml-0.2.7-h29ee22c_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zensical-0.1.3-py311h2f7a20f_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zensical-0.1.6-py311h2f7a20f_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zstd-1.6.0-hb4c5c4e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
@@ -105,7 +105,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomli-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.43-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.45-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       osx-64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -123,7 +123,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomli-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.43-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.45-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/bzip2-1.0.8-h374f1ed_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/libedit-3.1.20260512-pl5321hba2e2ab_0.conda
@@ -140,7 +140,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-64/pyyaml-6.0.5-py315hffb9bd2_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/tk-8.6.13-ha6c374e_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/yaml-0.2.7-h5a9b756_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-64/zensical-0.1.3-py311h7a64e7a_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-64/zensical-0.1.6-py311hfebf187_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
       osx-arm64:
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -158,7 +158,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.15-9_cp315.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomli-2.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.43-pyh5ded981_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.45-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libedit-3.1.20260512-pl5321h26f1114_0.conda
@@ -175,7 +175,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pyyaml-6.0.5-py315hbb77c16_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/yaml-0.2.7-h4c53d1a_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zensical-0.1.3-py311hf98a78c_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zensical-0.1.6-py311haceed79_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
@@ -470,10 +470,10 @@ packages:
     - yaml >=0.2.7,<0.3.0a0
   size: 85688
   timestamp: 1795512007714
-- conda: https://conda.anaconda.org/conda-forge/linux-64/zensical-0.1.3-py311h7b25dd4_0.conda
+- conda: https://conda.anaconda.org/conda-forge/linux-64/zensical-0.1.6-py311h7b25dd4_0.conda
   noarch: python
-  sha256: 5d743ed63894cc791dd0e3e509d7bec7d74a03a74656343a9d8c61e9c32707e7
-  md5: 3a41dcf7c96c26fe7718965875d52ae0
+  sha256: 70c20ab063e11d424cc0b8052172f164d459f697605e5abb6afe0acc02d1507f
+  md5: 58930008beb2bf20163115aff553fee6
   depends:
   - python
   - click >=8.1.8
@@ -484,7 +484,7 @@ packages:
   - tomli >=2.4.0
   - jinja2 >=3.1
   - pathspec >=1.0.4
-  - zensical-ui ==0.0.43
+  - zensical-ui ==0.0.45
   - libgcc >=15
   - __glibc >=2.17,<3.0.a0
   - _python_abi3_support 1.*
@@ -494,8 +494,8 @@ packages:
   license: MIT
   license_family: MIT
   run_exports: {}
-  size: 7895858
-  timestamp: 1795208672087
+  size: 8023246
+  timestamp: 1796911085961
 - conda: https://conda.anaconda.org/conda-forge/linux-64/zstd-1.6.0-h5c3369b_0.conda
   sha256: 9be09472e95d66a2785b4cea74e7705b3da1e31202d5fcf6127aaa4d8557eb61
   md5: 8002e3b2017e23ae83c2952332582a29
@@ -778,10 +778,10 @@ packages:
     - yaml >=0.2.7,<0.3.0a0
   size: 88216
   timestamp: 1795512014344
-- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zensical-0.1.3-py311h2f7a20f_0.conda
+- conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zensical-0.1.6-py311h2f7a20f_0.conda
   noarch: python
-  sha256: 5e056d4db698ca66712c094f72d915554d93956e2b65d5225dba4a01d1b9cfce
-  md5: bbda5a7a541435131a8697b86600b737
+  sha256: 7cd688390d064f52731cfa65f6e8daef1af94456df57b5b15e1fe0127f8a0709
+  md5: 88885fbd753fe19fb7348ca63b117b07
   depends:
   - python
   - click >=8.1.8
@@ -792,7 +792,7 @@ packages:
   - tomli >=2.4.0
   - jinja2 >=3.1
   - pathspec >=1.0.4
-  - zensical-ui ==0.0.43
+  - zensical-ui ==0.0.45
   - libgcc >=15
   - _python_abi3_support 1.*
   - cpython >=3.11
@@ -801,8 +801,8 @@ packages:
   license: MIT
   license_family: MIT
   run_exports: {}
-  size: 7569797
-  timestamp: 1795208677604
+  size: 7708428
+  timestamp: 1796911088765
 - conda: https://conda.anaconda.org/conda-forge/linux-aarch64/zstd-1.6.0-hb4c5c4e_0.conda
   sha256: 83e2fd368c85e72a3adf112eb048c1fca00c50596149e2b614ab8fa12a043f4c
   md5: 1d932687c4caba0a0759fc119f7cdea9
@@ -977,17 +977,17 @@ packages:
   run_exports: {}
   size: 119208
   timestamp: 1792758382821
-- conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.43-pyh5ded981_0.conda
-  sha256: a42406e4e87610ff063500c2db6f6a085f672f4451c76d220a4425cc5e5af3f7
-  md5: d387440ff79a49b0900713ac8b6abdfb
+- conda: https://conda.anaconda.org/conda-forge/noarch/zensical-ui-0.0.45-pyh5ded981_0.conda
+  sha256: 9edd52460360dba257ba5084de48bacbe08c64144e071070ff5af28fecdbcc59
+  md5: 38281dfbd6a7dc2ef776729073363a57
   depends:
   - python >=3.11
   - python
   license: MIT
   license_family: MIT
   run_exports: {}
-  size: 4730916
-  timestamp: 1795160176337
+  size: 4749111
+  timestamp: 1796773524417
 - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.2-pyh5ded981_0.conda
   sha256: 4e5c50cf5ecc00d83a20b987c52d49b78fa96026437ab09b11f4b7c46b7fc061
   md5: 3a99defa674883e167603f141728de7e
@@ -1205,10 +1205,10 @@ packages:
     - yaml >=0.2.7,<0.3.0a0
   size: 75972
   timestamp: 1795512087181
-- conda: https://conda.anaconda.org/conda-forge/osx-64/zensical-0.1.3-py311h7a64e7a_0.conda
+- conda: https://conda.anaconda.org/conda-forge/osx-64/zensical-0.1.6-py311hfebf187_0.conda
   noarch: python
-  sha256: f4389c4921c34d5d3ab612e75140ba9b3029caaea52206014d6a705d2ab8d093
-  md5: bc71efc14fe90628555d2a3fab5df0b3
+  sha256: 70c315a94db1ede79c57baac2615281eff39fb01c85b1d8f05b074918cb43bdb
+  md5: be56f22f0f27ec0ab597da9e34d4365d
   depends:
   - python
   - click >=8.1.8
@@ -1219,7 +1219,7 @@ packages:
   - tomli >=2.4.0
   - jinja2 >=3.1
   - pathspec >=1.0.4
-  - zensical-ui ==0.0.43
+  - zensical-ui ==0.0.45
   - __osx >=11.0
   - _python_abi3_support 1.*
   - cpython >=3.11
@@ -1228,8 +1228,8 @@ packages:
   license: MIT
   license_family: MIT
   run_exports: {}
-  size: 7731879
-  timestamp: 1795208772827
+  size: 7875537
+  timestamp: 1796911343823
 - conda: https://conda.anaconda.org/conda-forge/osx-64/zstd-1.6.0-h7710f1d_0.conda
   sha256: d56bf285212f994bd5a5dada92a97a417b4f8c5effdf0e4039c54ad6d57b6b06
   md5: 609255ef7b16e8edcae72ff7005a2aba
@@ -1449,10 +1449,10 @@ packages:
     - yaml >=0.2.7,<0.3.0a0
   size: 77751
   timestamp: 1795512020050
-- conda: https://conda.anaconda.org/conda-forge/osx-arm64/zensical-0.1.3-py311hf98a78c_0.conda
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/zensical-0.1.6-py311haceed79_0.conda
   noarch: python
-  sha256: 17c66e62eb40c243d53f113883a89d4dfb28dff4373afb758c83cc909726a3ec
-  md5: 1510fcd9a1c3f9acea5bf80beb2b9348
+  sha256: 5c2930b8a9719d465e96a5dce1fcbf23b098a1825355166fb73ba931671fea87
+  md5: 860bf85e814b0310cc06f835b1d07ea8
   depends:
   - python
   - click >=8.1.8
@@ -1463,7 +1463,7 @@ packages:
   - tomli >=2.4.0
   - jinja2 >=3.1
   - pathspec >=1.0.4
-  - zensical-ui ==0.0.43
+  - zensical-ui ==0.0.45
   - __osx >=11.0
   - _python_abi3_support 1.*
   - cpython >=3.11
@@ -1472,8 +1472,8 @@ packages:
   license: MIT
   license_family: MIT
   run_exports: {}
-  size: 7123081
-  timestamp: 1795208679609
+  size: 7242044
+  timestamp: 1796911099000
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
   sha256: b16003e36dbfc224fc06e0e789e70a8d17e97872d5b0f2dae9092d3a5394a875
   md5: 0e9b9855283934934f2aea29583c27e2
