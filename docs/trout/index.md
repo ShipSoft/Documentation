@@ -18,8 +18,8 @@ configuration lives in `workflows/lib/reconstruction.libsonnet`:
 | Plugin | Role |
 |--------|------|
 | `read_digitised_hits` | Reads Shannon's digitised hit RNTuples |
-| `acts_geometry_provider` | Builds the ACTS tracking geometry from a GeoModel `.db` file ([Geometry](../geometry/index.md), [Geometry Service](../geometry_service/index.md)) |
-| `acts_field_provider` | Provides the spectrometer field map to ACTS through the [Field Service](../field_service/index.md) |
+| `acts_geometry_provider` | Resource: builds the ACTS tracking geometry from a GeoModel `.db` file ([Geometry](../geometry/index.md), [Geometry Service](../geometry_service/index.md)) |
+| `acts_field_provider` | Resource: provides the spectrometer field map to ACTS through the [Field Service](../field_service/index.md) |
 | `spectrometer_tracking` | Seeds, finds and fits tracks in the straw-tube spectrometer |
 | `upstream_tagger_reco`, `surround_tagger_reco`, `calorimeter_reco`, `timing_detector_reco` | Per-detector reconstruction (only with `full_reco`) |
 | `rec_output_module` | Writes each reconstructed collection to its own RNTuple, with optional validation histograms |
