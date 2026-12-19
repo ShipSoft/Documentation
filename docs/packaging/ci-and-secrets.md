@@ -108,9 +108,10 @@ neutrino energy.
 
 ### Maintenance
 
-- `update-lock-files.yml` calls the reusable `pixi-lock-update.yml`
-  on the 1st of each month at 05:00 UTC and opens an `update-pixi` PR
-  with the `pixi update` diff.
+- Renovate refreshes `pixi.lock` every weekend with a
+  "lock file maintenance" PR, and `pixi-lock-diff.yml` comments the
+  per-package diff on it. Tick the lock file maintenance box on the
+  Dependency Dashboard issue to get one sooner.
 - `update-shared-configs.yml` calls the reusable `config-sync.yml` on
   the 1st of each month at 06:00 UTC and opens a PR when the files
   shared across ShipSoft repositories (by default only `AI_POLICY.md`)
@@ -130,10 +131,9 @@ neutrino energy.
   that needs CI to run on its commits uses a short-lived app token
   instead. `finalize-renovate-pr.yml` pushes the sha256 refresh commit
   with it, and `channel-snapshot.yml` and `channel-drift.yml` open
-  their PRs with it. `update-lock-files.yml` and
-  `update-shared-configs.yml` pass `APP_PRIVATE_KEY` to the reusable
-  workflows as `app-private-key`, so their PRs come from ship's mate
-  too.
+  their PRs with it. `update-shared-configs.yml` passes
+  `APP_PRIVATE_KEY` to the reusable workflow as `app-private-key`, so
+  its PRs come from ship's mate too.
 - `GITHUB_TOKEN` — default per-run token, used for everything else. No
   extra configuration needed.
 
@@ -156,7 +156,7 @@ version):
 The cross-repo CI pieces live in
 [`ShipSoft/.github`](https://github.com/ShipSoft/.github/tree/main/.github/workflows).
 `ship-conda-recipes` uses `rattler-build-and-upload.yml`, `prek.yml`,
-`commit-check.yml`, `pixi-lock-update.yml` and `config-sync.yml`. The
+`commit-check.yml`, `pixi-lock-diff.yml` and `config-sync.yml`. The
 full list, and which repositories call each workflow, is in
 [CI and repository conventions](../dev-guide/ci-and-conventions.md).
 

@@ -43,7 +43,7 @@ of 2026-11:
 | `prek.yml` | Runs the prek hooks from the `lint` environment, check-only (see [Linting & git hooks](linting-and-hooks.md)) | every active pixi repository except sea-cucumber |
 | `commit-check.yml` | Checks every commit of a PR against Conventional Commits with commitizen | same as `prek.yml` |
 | `clang-tidy.yml` | clang-tidy ratchet: fails only on findings in changed lines | aegir, aegir-genie, data-model, field_service, Geometry, geometry_service, Shannon, ship-random |
-| `pixi-lock-update.yml` | Scheduled PR that runs `pixi update` and shows the diff | every active pixi repository except sea-cucumber |
+| `pixi-lock-diff.yml` | Comments the per-package `pixi.lock` diff on Renovate's PRs | every active pixi repository except sea-cucumber |
 | `config-sync.yml` | Scheduled PR that copies the shared config files from `sync/` | all active repositories except sea-cucumber |
 | `release.yml` | Publishes a GitHub release for a pushed `v*` tag, with notes from git-cliff | aegir, aegir-genie, data-model, field_maps, field_service, Geometry, geometry_service, Shannon, ship-ci-metrics, ship-random, Trout |
 | `doxygen-pages.yml` | Builds Doxygen and deploys it to GitHub Pages through Actions | aegir, aegir-genie, data-model, field_service, Geometry, geometry_service, Shannon, ship-random, Trout |
@@ -54,7 +54,7 @@ of 2026-11:
 The workflows are referenced by `@main`, so a change in
 `ShipSoft/.github` reaches every caller on its next run.
 
-Callers of `pixi-lock-update.yml` and `config-sync.yml` pass the org
+Callers of `config-sync.yml` pass the org
 secret `APP_PRIVATE_KEY` as `app-private-key`. The PR is then opened by
 the ship's mate GitHub App rather than with `GITHUB_TOKEN`, which
 matters because GitHub doesn't start workflows for PRs opened with
@@ -122,15 +122,19 @@ used until that repository has its first tag.
 
 ## Dependency updates
 
-Two mechanisms keep dependencies current:
+[Renovate](https://docs.renovatebot.com/) keeps dependencies current.
+Repositories opt in with a `renovate.json` that extends the shared
+preset, `local>ShipSoft/.github`. It runs at weekends with at most five
+open PRs and compares conda packages with conda versioning. It does two
+things:
 
-- `pixi-lock-update.yml` refreshes `pixi.lock` on the first of each
-  month, within the version ranges in `pixi.toml`.
-- [Renovate](https://docs.renovatebot.com/) bumps the ranges
-  themselves, GitHub Actions versions and pre-commit revisions.
-  Repositories opt in with a `renovate.json` that extends the shared
-  preset, `local>ShipSoft/.github`. It runs at weekends with at most
-  five open PRs and compares conda packages with conda versioning.
+- It bumps the version ranges in `pixi.toml`, GitHub Actions versions
+  and pre-commit revisions.
+- Its lock file maintenance re-solves `pixi.lock` within those ranges
+  every weekend, in one PR labelled `pixi`. `pixi-lock-diff.yml`
+  comments the per-package diff on that PR. To get one sooner, tick the
+  lock file maintenance box on the repository's Dependency Dashboard
+  issue.
 
 ## Releases
 
