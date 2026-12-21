@@ -181,3 +181,21 @@ the job can crash.
 
 A job that stops during the event loop leaves no histogram file. A
 partial one would look complete.
+
+### Drivers list the job as a layer
+
+A fold over the whole job only hands on its result if the driver's
+hierarchy lists the job as a layer of its own:
+
+```cpp
+return d.driver(
+    phlex::fixed_hierarchy{std::vector<std::vector<std::string>>{{"job"}, {"job", layer}}},
+    /* driver function */);
+```
+
+With `{"job", layer}` alone, phlex 0.4 never tells the fold that the
+job is over. The job-layer observers then don't run, the output isn't
+finished, and the only sign is a "Cached accumulators" warning at the
+end of the log. The `generate_layers` driver lists the job itself, so a
+test that uses it doesn't show the problem. Test the end-of-job nodes
+with the driver the production workflow uses.
