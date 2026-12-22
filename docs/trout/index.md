@@ -29,7 +29,7 @@ Two workflows are provided:
 - `workflows/run_reconstruction.jsonnet` runs the full reconstruction.
 - `workflows/tracking.jsonnet` runs spectrometer tracking only (`full_reco: false`).
 
-Both read `../shannon/digitised_hits_time.root` and write
+Both read `../shannon/digitised_hits.root` and write
 `track_fit_results.root`. The geometry database defaults to
 `../geometry/my_ship_geometry.db`; override `input_file`, `db_file` and the
 field map for your setup.
