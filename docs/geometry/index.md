@@ -26,10 +26,12 @@ Open the `.db` file in `gmex` to browse the geometry.
 - Origin at the target front face (first tungsten disk).
 - z along the beam (positive downstream), y vertical (up), x completing a
   right-handed system.
-- Lengths in mm, angles in radians. The beam axis is 1.7 m above the floor.
+- Lengths in mm, angles in radians. The beam axis is 1.7 m above the TCC8
+  floor at the origin and 3.364 m above the ECN3 floor.
 
-Each subsystem is a factory class under `subsystems/<Name>/`, placed by
-`SHiPGeometryBuilder::build()`. The repository README has the
+Each subsystem is a factory class under `subsystems/<Name>/` that registers
+itself, and `SHiP::geometry::DetectorBuilder` places them all in the world.
+The repository README has the
 [status table](https://github.com/ShipSoft/Geometry#implementation-status)
 for each subsystem and the steps to add or modify one.
 
@@ -40,5 +42,5 @@ The conda package is `shipgeometry` on
 
 ```cmake
 find_package(SHiPGeometry CONFIG REQUIRED)
-target_link_libraries(myapp PRIVATE SHiPGeometry::SHiPGeometry)
+target_link_libraries(myapp PRIVATE SHiP::Geometry)
 ```
