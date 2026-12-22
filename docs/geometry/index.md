@@ -19,7 +19,14 @@ pixi run geometry   # write build/ship_geometry.db
 pixi run gdml       # convert it to build/ship_geometry.gdml
 ```
 
-Open the `.db` file in `gmex` to browse the geometry.
+Open the `.db` file in `gmex` to browse the geometry. `pixi run geometry` builds
+the default configuration; another one is built with, for example,
+
+```bash
+./build/apps/build_geometry --config hcal-lhcb-v1 -o build/ship_geometry_hcal-lhcb-v1.db
+```
+
+`--list-configs` lists them, and the database records which one it holds.
 
 ## Conventions
 
@@ -30,8 +37,11 @@ Open the `.db` file in `gmex` to browse the geometry.
   floor at the origin and 3.364 m above the ECN3 floor.
 
 Each subsystem is a factory class under `subsystems/<Name>/` that registers
-itself, and `SHiP::geometry::DetectorBuilder` places them all in the world.
-The repository README has the
+itself. A configuration names the subsystems that make up one complete
+detector: `hcal-ship-v1`, the default, has the SHiP iron/PVT HCAL
+(`Calorimeter`), and `hcal-lhcb-v1` has an LHCb-type HCAL (`CalorimeterLhcb`)
+instead. `SHiP::geometry::DetectorBuilder` places the subsystems of the default
+configuration in the world. The repository README has the
 [status table](https://github.com/ShipSoft/Geometry#implementation-status)
 for each subsystem and the steps to add or modify one.
 
