@@ -49,7 +49,8 @@ pixi run bash -c 'phlex -c <(jsonnet --tla-code seed=12345 workflows/fixed_targe
 
 ## Geometry
 
-Choose the geometry provider in the `geometry` block of the workflow.
+Choose the geometry plugin in the `geometry` block of the workflow's top-level
+`resources` table. The field plugin goes in the same table, in a `field` block.
 
 The built-in test geometry (a tungsten target with silicon scoring planes)
 needs no setup. `gun_st.jsonnet`, `pythia8_mt.jsonnet` and most of the gun
@@ -77,7 +78,7 @@ geometry: {
     }
 ```
 
-The provider looks for a bare `db_file` name in the current directory first,
+The plugin looks for a bare `db_file` name in the current directory first,
 then in `$SHIPGEOMETRY_ROOT/share/geometry/`.
 
 A GDML file needs an absolute path in `gdml_file` (see

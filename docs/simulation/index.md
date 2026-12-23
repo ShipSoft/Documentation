@@ -66,7 +66,11 @@ the [Geometry Service](../geometry_service/index.md) and
 
 - Field maps in the SHiP field-map format (RNTuple), configured per magnet
   from the workflow (`field_map_provider`)
-- Field-off / null provider (`field_null_provider`)
+- No field (`field_null_provider`)
+
+The geometry and field plugins are Phlex resources: a workflow loads one of
+each in its top-level `resources` table, and Phlex builds them once before any
+module loads.
 
 **Transport & simulation**
 
